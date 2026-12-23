@@ -29,6 +29,11 @@ var AudioEngine = {
         }
     },
     _initAudioContext: function () {
+        // Pengembangan Beni: tanpa WebAudio, permainan tetap jalan tanpa suara.
+        if (!(window.AudioContext || window.webkitAudioContext)) {
+            AudioEngine._audioContext = null;
+            return;
+        }
         AudioEngine._audioContext = new (window.AudioContext || window.webkitAudioContext);
         AudioEngine._createMasterChannel();
     },
@@ -53,6 +58,7 @@ var AudioEngine = {
         return buffer;
     },
     _playSound: function (buffer) {
+        if (!AudioEngine._audioContext || !buffer) return;
         if (AudioEngine._currentSoundEffectAudio &&
             AudioEngine._currentSoundEffectAudio.source.buffer == buffer) {
             return;
@@ -76,6 +82,7 @@ var AudioEngine = {
         };
     },
     _playBackgroundMusic: function (buffer) {
+        if (!AudioEngine._audioContext) return;
         var source = AudioEngine._audioContext.createBufferSource();
         source.buffer = buffer;
         source.loop = true;
@@ -109,6 +116,7 @@ var AudioEngine = {
         };
     },
     _playEventMusic: function (buffer) {
+        if (!AudioEngine._audioContext) return;
         var source = AudioEngine._audioContext.createBufferSource();
         source.buffer = buffer;
         source.loop = true;
@@ -139,6 +147,7 @@ var AudioEngine = {
         };
     },
     _stopEventMusic: function () {
+        if (!AudioEngine._audioContext) return;
         var fadeTime = AudioEngine._audioContext.currentTime + AudioEngine.FADE_TIME * 2;
 
         // fade out event music and stop
@@ -162,10 +171,10 @@ var AudioEngine = {
         }
     },
     isAudioContextRunning: function () {
-        return AudioEngine._audioContext.state !== 'suspended';
+        return !AudioEngine._audioContext || AudioEngine._audioContext.state !== 'suspended';
     },
     tryResumingAudioContext: function() {
-        if (AudioEngine._audioContext.state === 'suspended') {
+        if (AudioEngine._audioContext && AudioEngine._audioContext.state === 'suspended') {
             AudioEngine._audioContext.resume();
         }
     },
@@ -213,6 +222,12 @@ var AudioEngine = {
         if (AudioEngine.AUDIO_BUFFER_CACHE[src]) {
             return new Promise(function (resolve, reject) {
                 resolve(AudioEngine.AUDIO_BUFFER_CACHE[src]);
+            });
+        } else if (typeof Request === 'undefined' || typeof fetch === 'undefined' || !AudioEngine._audioContext) {
+            // Pengembangan Beni: jangan sampai audio menghentikan permainan
+            // di browser/lingkungan tanpa fetch/Request/WebAudio.
+            return new Promise(function (resolve) {
+                resolve(null);
             });
         } else {
             var request = new Request(src);
