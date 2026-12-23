@@ -1,0 +1,74 @@
+/* Pengembangan Beni: tampilan mobile & toolbar bantuan.
+   File baru, bukan bagian dari kode asli A Dark Room (MPL-2.0). */
+
+/* Toolbar pengembangan */
+#beniBar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 9999;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  padding: 8px;
+  background: rgba(128,128,128,0.15);
+  backdrop-filter: blur(4px);
+  font-family: sans-serif;
+}
+#beniBar button, #beniBar select {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 15px;
+  border: 1px solid #888;
+  border-radius: 8px;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+}
+body.beni-dark #beniBar button, body.beni-dark #beniBar select {
+  background: #222; color: #eee; border-color: #555;
+}
+
+/* Panel Cara Main */
+#beniHelp {
+  position: fixed; inset: 0; z-index: 10000;
+  background: rgba(0,0,0,0.55);
+  display: none;
+  align-items: center; justify-content: center;
+  font-family: sans-serif;
+}
+#beniHelp.open { display: flex; }
+#beniHelp .box {
+  background: #fff; color: #111;
+  max-width: 560px; width: calc(100% - 32px);
+  max-height: 85vh; overflow: auto;
+  border-radius: 12px; padding: 20px 22px;
+  font-size: 16px; line-height: 1.55;
+}
+body.beni-dark #beniHelp .box { background: #1c1c1c; color: #eee; }
+#beniHelp h2 { margin-top: 0; }
+#beniHelp button {
+  min-height: 44px; padding: 8px 18px; font-size: 15px;
+  border-radius: 8px; border: 1px solid #888; cursor: pointer;
+}
+
+/* Mobile: layout responsif, tombol besar mudah disentuh */
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  div#wrapper {
+    width: auto;
+    max-width: 100%;
+    padding: 12px 10px 90px 10px;
+    box-sizing: border-box;
+  }
+  div#content { height: auto; min-height: 70vh; overflow: visible; }
+  div.button {
+    min-height: 48px;
+    padding: 12px 10px;
+    font-size: 17px;
+    box-sizing: border-box;
+  }
+  .menuBtn { padding: 8px 6px; display: inline-block; }
+  #notifications { font-size: 16px; }
+  #stores, #weapons, #armour, #specials { font-size: 16px; }
+}
