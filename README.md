@@ -1,47 +1,70 @@
-A Dark Room
-===========
-> "awake. head throbbing. vision blurry. come light the fire."
+# A Dark Room — Versi Bahasa Indonesia
 
-a minimalist text adventure game for your browser
+Game petualangan teks minimalis: kamu terbangun di ruangan gelap, menyalakan
+api, membangun desa, lalu menjelajahi dunia di luar yang berbahaya.
 
-[Click to play](http://adarkroom.doublespeakgames.com)
+Versi ini adalah pengembangan dari **A Dark Room** asli oleh
+**Doublespeak Games** (Michael Townsend dkk.), repo
+<https://github.com/doublespeakgames/adarkroom> (±7,9 ribu star),
+berlisensi **Mozilla Public License 2.0 (MPL-2.0)** — lihat `LICENSE.md`.
+File asli yang diubah tetap terbuka sesuai lisensi MPL-2.0.
+README asli tersimpan sebagai `README-ASLI.md`.
 
-<table>
-<tr><th colspan=4>Available Languages</tr>
-<tr>
-	<td><a href="http://adarkroom.doublespeakgames.com/?lang=zh_cn">Chinese (Simplified)</a></td>
-	<td><a href="http://adarkroom.doublespeakgames.com/?lang=zh_tw">Chinese (Traditional)</a></td>
-	<td><a href="http://adarkroom.doublespeakgames.com/?lang=en">English</a></td>
-	<td><a href="http://adarkroom.doublespeakgames.com/?lang=fr">French</a></td>
-</tr><tr>
-	<td><a href="http://adarkroom.doublespeakgames.com/?lang=de">German</a></td>
-	<td><a href="http://adarkroom.doublespeakgames.com/?lang=el">Greek</a></td>
-	<td><a href="http://adarkroom.doublespeakgames.com/?lang=id">Indonesian</a></td>
-	<td><a href="http://adarkroom.doublespeakgames.com/?lang=it">Italian</a></td>
-</tr><tr>
-	<td><a href="http://adarkroom.doublespeakgames.com/?lang=ja">Japanese</a></td>
-	<td><a href="http://adarkroom.doublespeakgames.com/?lang=ko">Korean</a></td>
-	<td><a href="http://adarkroom.doublespeakgames.com/?lang=nb">Norwegian</a></td>
-	<td><a href="http://adarkroom.doublespeakgames.com/?lang=pl">Polish</a></td>
-</tr><tr>
-	<td><a href="http://adarkroom.doublespeakgames.com/?lang=pt">Portuguese</a></td>
-	<td><a href="http://adarkroom.doublespeakgames.com/?lang=pt_br">Portuguese (Brazil)</a></td>
-	<td><a href="http://adarkroom.doublespeakgames.com/?lang=ru">Russian</a></td>
-	<td><a href="http://adarkroom.doublespeakgames.com/?lang=es">Spanish</a></td>
-</tr><tr>
-	<td><a href="http://adarkroom.doublespeakgames.com/?lang=sv">Swedish</a></td>
-	<td><a href="http://adarkroom.doublespeakgames.com/?lang=th">Thai</a></td>
-	<td><a href="http://adarkroom.doublespeakgames.com/?lang=tr">Turkish</a></td>
-	<td><a href="http://adarkroom.doublespeakgames.com/?lang=uk">Ukrainian</a></td>
-</tr><tr>
-	<td><a href="http://adarkroom.doublespeakgames.com/?lang=vi">Vietnamese</a></td>
-	<td><a href="http://adarkroom.doublespeakgames.com/?lang=lt_LT">Lithuanian</a></td>
-	<td><a href="http://adarkroom.doublespeakgames.com/?lang=gl">Galician</a></td>
-</tr>
-</table>
+## Cara main
 
-or play the latest on [GitHub](http://doublespeakgames.github.io/adarkroom)
+1. **Ruangan** — nyalakan api dan jaga tetap menyala, buat peralatan dan
+   bangunan.
+2. **Luar** — kumpulkan kayu, pasang jebakan, atur pekerjaan penduduk desa.
+3. **Jalan** — siapkan perbekalan (air, makanan, senjata), lalu jelajahi
+   peta. Dunia di luar berbahaya; bawa bekal yang cukup.
+4. **Pertarungan** — serang dengan senjata, makan untuk memulihkan
+   kesehatan, kabur bila kalah kuat.
 
-<a href="https://itunes.apple.com/us/app/a-dark-room/id736683061"><img src="http://i.imgur.com/DMdnDYq.png" height="50"></a>
-<a href="https://play.google.com/store/apps/details?id=com.yourcompany.adarkroom"><img src="http://i.imgur.com/bLWWj4r.png" height="50"></a>
-<a href="https://store.steampowered.com/app/2460660/A_Dark_Room/"><img src="https://i.imgur.com/yz6cnU0.png" height="50"></a>
+Progres tersimpan otomatis di browser (localStorage). Tombol
+**⬇ Ekspor Save** mengunduh file cadangan progres, **⬆ Impor Save**
+memuatnya kembali (mis. pindah HP).
+
+## Pengembangan versi ini (oleh Beni)
+
+- **Bahasa Indonesia sebagai bahasa bawaan** — memakai terjemahan Indonesia
+  yang sudah ada di repo asli, ditambah **156 terjemahan baru** untuk string
+  yang belum diterjemahkan (UI, menu, peristiwa awal, nama benda/bangunan),
+  digabungkan lewat `tools/tambah-terjemahan-id.py`.
+- **Tampilan mobile** (`css/beni.css`) — layout responsif, tombol besar
+  mudah disentuh, teks terbaca di HP.
+- **Toolbar bantuan** (`script/beni.js`) — panel **❓ Cara Main** Bahasa
+  Indonesia, tombol **🌙 Mode Gelap/Terang**, pengatur **kecepatan teks**
+  (Cepat/Normal/Lambat), dan **ekspor/impor save** ke file JSON.
+- **Tracker dihapus** — Google Analytics bawaan repo asli dicabut.
+- **Audio tidak lagi menghentikan permainan** — guard di `script/audio.js`
+  agar browser tanpa WebAudio/fetch tetap bisa bermain (tanpa suara).
+- Statis murni HTML/CSS/JS, tanpa build step — siap GitHub Pages.
+
+## Status terjemahan (jujur)
+
+- UI, tombol, sumber daya, bangunan, dan alur awal sampai desa dan
+  eksplorasi dasar: **Bahasa Indonesia**.
+- Sebagian teks narasi panjang di konten akhir permainan (terutama area
+  kapal/Fabrikator/Executioner) **masih Bahasa Inggris** — sekitar 130
+  string narasi panjang belum diterjemahkan. Permainan tetap bisa
+  dimainkan penuh.
+
+## Menjalankan lokal
+
+Buka `index.html` lewat server statis sederhana, mis.:
+
+```sh
+python3 -m http.server 8000
+# lalu buka http://localhost:8000
+```
+
+## Rencana pengembangan berikutnya
+
+- Terjemahkan sisa narasi akhir permainan.
+- Tema visual tambahan dan ukuran huruf yang bisa diatur.
+- Pencapaian (achievements) lokal dan statistik permainan.
+- Mode tantangan: desa dengan sumber daya terbatas.
+
+## Lisensi
+
+MPL-2.0 — lihat `LICENSE.md`. Kredit: A Dark Room © Doublespeak Games.
