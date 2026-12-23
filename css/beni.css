@@ -83,6 +83,71 @@ body.beni-dark #beniDpad .beniDpadBtn {
   background: rgba(34,34,34,0.85); color: #eee; border-color: #555;
 }
 
+/* Panel adegan visual (pengembangan Beni): ilustrasi SVG di atas tab
+   lokasi, berubah mengikuti keadaan game. Selalu bernuansa gelap hangat
+   di mode terang maupun gelap. */
+#beniScene {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  margin: 0 0 14px 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #171008;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+  line-height: 0;
+}
+#beniScene svg { width: 100%; height: 100%; display: block; }
+#beniScene .beniSceneLabel {
+  position: absolute;
+  left: 10px; bottom: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(10,8,6,0.62);
+  color: #f0e2c8;
+  font-family: sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+/* Nyala api berkelip */
+#beniScene .beniFlame {
+  transform-origin: 0px 0px;
+  animation: beniFlicker 0.9s ease-in-out infinite alternate;
+}
+#beniScene .beniFlame.f2 { animation-duration: 0.7s; animation-delay: 0.15s; }
+#beniScene .beniFlame.f3 { animation-duration: 0.55s; animation-delay: 0.3s; }
+@keyframes beniFlicker {
+  from { transform: scale(1, 1) rotate(-1.6deg); }
+  to   { transform: scale(0.94, 1.09) rotate(1.8deg); }
+}
+#beniScene .beniGlowPulse { animation: beniGlowPulse 1.6s ease-in-out infinite alternate; }
+@keyframes beniGlowPulse { from { opacity: 0.75; } to { opacity: 1; } }
+#beniScene .beniSparks .sp { animation: beniSpark 1.8s ease-out infinite; opacity: 0; }
+#beniScene .beniSparks .s2 { animation-delay: 0.6s; }
+#beniScene .beniSparks .s3 { animation-delay: 1.2s; }
+@keyframes beniSpark {
+  0% { transform: translateY(0); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translateY(-34px); opacity: 0; }
+}
+#beniScene .beniSmoke circle { animation: beniSmoke 3.2s ease-out infinite; }
+@keyframes beniSmoke {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-14px); }
+}
+#beniScene .beniStar { animation: beniTwinkle 2.6s ease-in-out infinite alternate; }
+@keyframes beniTwinkle { from { opacity: 0.35; } to { opacity: 1; } }
+#beniScene .beniBob { animation: beniBob 1.1s ease-in-out infinite alternate; }
+@keyframes beniBob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) {
+  #beniScene .beniFlame, #beniScene .beniGlowPulse, #beniScene .beniSparks .sp,
+  #beniScene .beniSmoke circle, #beniScene .beniStar, #beniScene .beniBob {
+    animation: none;
+  }
+  #beniScene .beniSparks .sp { opacity: 0.8; }
+}
+
 /* Panel peristiwa & cooldown terbaca di mode gelap */
 .eventPanel { color: #111; }
 body.beni-dark .eventPanel { background: #1c1c1c; color: #eee; }
@@ -166,6 +231,9 @@ body.beni-dark div.button.disabled, body.beni-dark div.button.disabled:hover {
   body.beni-world div#main, body.beni-space div#main { display: none; }
   body.beni-world div#worldPanel { display: block; }
   body.beni-space div#spacePanel { display: block; min-height: 60vh; }
+
+  /* Panel adegan visual: tinggi wajar di HP, tidak menimpa apa pun */
+  #beniScene { height: 200px; margin-bottom: 12px; border-radius: 10px; }
 
   /* Tab lokasi (Ruangan/Luar/Jalan) bisa disentuh */
   div#header {
