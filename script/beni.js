@@ -121,8 +121,73 @@
     document.body.classList.toggle('beni-dark', !!dark);
   }
 
+  // D-pad sentuh: menggantikan tombol panah keyboard untuk eksplorasi
+  // peta (World) dan kapal (Space). Mengirim aksi yang sama persis
+  // seperti tombol panah lewat Engine.keyDown/keyUp.
+  var DPAD_KEYS = { up: 38, down: 40, left: 37, right: 39 };
+
+  function sendArrow(code) {
+    if (!window.Engine) return;
+    var down = { which: code, keyCode: code, preventDefault: function () {} };
+    var up = { which: code, keyCode: code, preventDefault: function () {} };
+    if (Engine.keyDown) Engine.keyDown(down);
+    if (Engine.keyUp) Engine.keyUp(up);
+  }
+
+  function buildDpad() {
+    var pad = el('div'); pad.id = 'beniDpad';
+    pad.setAttribute('aria-label', 'Kontrol arah sentuh');
+    // grid 3 kolom: kosong, atas, kosong / kiri, kosong, kanan / kosong, bawah, kosong
+    var cells = [null, ['up', '▲'], null,
+                 ['left', '◀'], null, ['right', '▶'],
+                 null, ['down', '▼'], null];
+    cells.forEach(function (cell) {
+      if (!cell) { pad.appendChild(el('span')); return; }
+      var dir = cell[0];
+      var btn = el('button', cell[1]);
+      btn.type = 'button';
+      btn.className = 'beniDpadBtn';
+      btn.dataset.dir = dir;
+      btn.setAttribute('aria-label', 'Gerak ' + dir);
+      var repeat = null;
+      function press(e) {
+        e.preventDefault();
+        sendArrow(DPAD_KEYS[dir]);
+        clearInterval(repeat);
+        repeat = setInterval(function () { sendArrow(DPAD_KEYS[dir]); }, 240);
+      }
+      function release(e) {
+        if (e) e.preventDefault();
+        clearInterval(repeat); repeat = null;
+      }
+      btn.addEventListener('touchstart', press, { passive: false });
+      btn.addEventListener('touchend', release, { passive: false });
+      btn.addEventListener('touchcancel', release, { passive: false });
+      btn.addEventListener('mousedown', press);
+      btn.addEventListener('mouseup', release);
+      btn.addEventListener('mouseleave', release);
+      pad.appendChild(btn);
+    });
+    document.body.appendChild(pad);
+    return pad;
+  }
+
+  function syncDpad(pad) {
+    var exploring = window.Engine &&
+      ((window.World && Engine.activeModule === World) ||
+       (window.Space && Engine.activeModule === Space));
+    var touchSmall = ('ontouchstart' in window || navigator.maxTouchPoints > 0) &&
+      Math.min(window.innerWidth, window.innerHeight) <= 820;
+    var show = !!(exploring || touchSmall);
+    pad.classList.toggle('show', show);
+    document.body.classList.toggle('beni-dpad-on', show);
+  }
+
   function init() {
     buildBar();
+    var pad = buildDpad();
+    syncDpad(pad);
+    setInterval(function () { syncDpad(pad); }, 600);
     applyTextSpeed();
     syncDark();
     setInterval(syncDark, 2000);

@@ -91,10 +91,9 @@
         window.location = 'browserWarning.html';
       }
 
-      // Check for mobile
-      if(Engine.isMobile()) {
-        window.location = 'mobileWarning.html';
-      }
+      // Pengembangan Beni: redirect mobile ke mobileWarning.html DIHAPUS.
+      // Game harus langsung jalan di HP; kontrol sentuh (D-pad) ada di
+      // script/beni.js menggantikan tombol panah keyboard.
 
       Engine.disableSelection();
 
