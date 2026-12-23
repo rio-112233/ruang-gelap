@@ -83,25 +83,235 @@ body.beni-dark #beniDpad .beniDpadBtn {
   background: rgba(34,34,34,0.85); color: #eee; border-color: #555;
 }
 
-/* Mobile: layout responsif, tombol besar mudah disentuh */
-@media (max-width: 760px) {
+/* Panel peristiwa & cooldown terbaca di mode gelap */
+.eventPanel { color: #111; }
+body.beni-dark .eventPanel { background: #1c1c1c; color: #eee; }
+body.beni-dark .eventPanel .button { border-color: #eee; color: #eee; }
+body.beni-dark .eventTitle:after { background-color: #1c1c1c; }
+body.beni-dark div.button div.cooldown { background-color: #3a3a3a; }
+body.beni-dark div.button.disabled, body.beni-dark div.button.disabled:hover {
+  border-color: #777; color: #999;
+}
+
+/* Mobile: layout responsif, tombol besar mudah disentuh.
+   Layout asli desktop memakai panel 700px posisi absolut; di layar
+   kecil semuanya diubah jadi aliran vertikal selebar layar.
+   Geser antar panel lokasi dihitung ulang di script/beni.js. */
+@media (max-width: 820px) {
+  html, body { height: auto; overflow-x: hidden; }
   body { font-size: 17px; }
+
+  /* Toolbar pengembangan: membungkus rapi, tidak menimpa konten */
+  #beniBar { padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
+  #beniBar button, #beniBar select {
+    flex: 1 1 30%;
+    min-height: 48px;
+    padding: 8px 6px;
+    font-size: 14px;
+  }
+
+  /* D-pad hanya saat eksplorasi (diatur beni.js); posisinya di atas
+     toolbar supaya tidak menimpanya */
+  #beniDpad { bottom: 170px; right: 10px; }
+
   div#wrapper {
     width: auto;
     max-width: 100%;
-    padding: 12px 10px 90px 10px;
+    margin: 0;
+    padding: 14px 14px 170px 14px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+  }
+  body.beni-dpad-on div#wrapper { padding-bottom: 380px; }
+
+  /* Notifikasi di atas, selebar layar, tidak bertumpuk judul */
+  div#notifications {
+    position: static;
+    order: 1;
+    width: auto;
+    height: auto;
+    max-height: 150px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    font-size: 17px;
+    line-height: 1.45;
+    -webkit-mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+  }
+  div#notifications div.notification { margin-bottom: 8px; }
+  div#notifyGradient { display: none; }
+
+  div#content {
+    order: 2;
+    width: 100%;
+    height: auto;
+    min-height: 55vh;
+    overflow: hidden;
+  }
+  div#outerSlider {
+    position: relative;
+    width: 100% !important;
+    left: 0 !important;
+    top: 0 !important;
+  }
+  div#outerSlider > div {
+    float: none;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  /* Panel dunia/kapal hanya tampil saat eksplorasi aktif (beni.js) */
+  div#worldPanel, div#spacePanel { display: none; }
+  body.beni-world div#main, body.beni-space div#main { display: none; }
+  body.beni-world div#worldPanel { display: block; }
+  body.beni-space div#spacePanel { display: block; min-height: 60vh; }
+
+  /* Tab lokasi (Ruangan/Luar/Jalan) bisa disentuh */
+  div#header {
+    height: auto;
+    padding-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+  }
+  div.headerButton {
+    float: none;
+    font-size: 19px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    margin-left: 0;
+    padding: 4px 2px 4px 12px;
+  }
+  div.headerButton:first-child { padding-left: 2px; }
+
+  /* Panel lokasi selebar layar, digeser beni.js per lebar panel */
+  div#locationSlider {
+    position: relative;
+    display: flex;
+    width: auto !important;
+    align-items: flex-start;
+  }
+  div.location {
+    float: none;
+    flex: 0 0 100%;
+    width: 100%;
+    min-height: 45vh;
     box-sizing: border-box;
   }
-  div#content { height: auto; min-height: 70vh; overflow: visible; }
+
+  /* Kelompok tombol ruangan: mengalir, tidak absolut bertumpuk */
+  div#buildBtns, div#craftBtns, div#buyBtns {
+    position: static;
+    margin-top: 18px;
+  }
+  div#buildBtns:before, div#craftBtns:before, div#buyBtns:before {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+
+  /* Panel sumber daya / desa / perlengkapan: selebar layar */
+  div#storesContainer { position: static; margin: 16px 0; }
+  div#stores, div#weapons, div#village, div#perks, div#outfitting {
+    position: static;
+    width: auto;
+    box-sizing: border-box;
+    margin: 16px 0;
+    padding: 10px 14px;
+    font-size: 17px;
+  }
+  div#workers { position: static; width: auto; margin-top: 14px; }
+  .workerRow, .outfitRow, div.storeRow { min-height: 40px; }
+  .upBtn, .dnBtn, .upManyBtn, .dnManyBtn {
+    width: 30px; height: 26px;
+  }
+  .upManyBtn, .dnManyBtn { right: 34px; }
+
+  div#pathScroller {
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    top: 0;
+  }
+  #map { max-width: 100%; overflow: auto; }
+
+  /* Tombol aksi besar mudah disentuh */
   div.button {
+    display: inline-block;
+    vertical-align: top;
+    width: auto;
+    min-width: 150px;
+    max-width: 100%;
     min-height: 48px;
-    padding: 12px 10px;
+    margin: 0 8px 10px 0;
+    padding: 12px 14px;
     font-size: 17px;
     box-sizing: border-box;
   }
-  .menuBtn { padding: 8px 6px; display: inline-block; }
-  #notifications { font-size: 16px; }
-  #stores, #weapons, #armour, #specials { font-size: 16px; }
-  /* ruang ekstra di bawah supaya D-pad tidak menutup konten/tombol aksi */
-  body.beni-dpad-on div#wrapper { padding-bottom: 300px; }
+  div.button div.tooltip { width: auto; max-width: 75vw; }
+  div.tooltip { max-width: 75vw; }
+
+  /* Panel peristiwa: memenuhi lebar layar */
+  .eventPanel {
+    position: fixed;
+    left: 12px; right: 12px;
+    top: 56px;
+    width: auto;
+    max-height: 72vh;
+    overflow-y: auto;
+    padding: 18px;
+    box-sizing: border-box;
+  }
+  .eventPanel:before { display: none; }
+  .eventTitle {
+    position: static;
+    display: block;
+    margin-bottom: 12px;
+    font-size: 19px;
+  }
+  .eventTitle:after { display: none; }
+  .eventPanel .button { float: none; margin-right: 8px; }
+  #description { min-height: 0; }
+  #description textarea { height: 160px; }
+
+  /* Menu bawah asli: mengalir membungkus, di atas toolbar kita */
+  .menu {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 16px;
+    padding: 6px 14px 170px 14px;
+    font-size: 16px;
+  }
+  .menu span {
+    float: none;
+    margin-left: 0;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 2px;
+  }
+  .customSelect { height: auto; }
+  span.customSelectOptions { width: auto; }
+  .customSelectOptions > ul {
+    position: static;
+    width: auto;
+    max-height: 44px;
+    overflow-y: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+  }
+  .customSelectOptions > ul > li {
+    height: auto;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    padding: 2px;
+  }
+  .logo { display: none; }
+  div#saveNotify { top: 8px; right: 12px; }
 }
