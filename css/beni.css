@@ -52,6 +52,37 @@ body.beni-dark #beniHelp .box { background: #1c1c1c; color: #eee; }
   border-radius: 8px; border: 1px solid #888; cursor: pointer;
 }
 
+/* D-pad sentuh untuk eksplorasi peta (pengganti tombol panah) */
+#beniDpad {
+  position: fixed;
+  right: 12px;
+  bottom: 76px; /* di atas toolbar beniBar */
+  z-index: 9998;
+  display: none;
+  grid-template-columns: repeat(3, 56px);
+  grid-template-rows: repeat(3, 56px);
+  gap: 6px;
+  font-family: sans-serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#beniDpad.show { display: grid; }
+#beniDpad .beniDpadBtn {
+  width: 56px; height: 56px;
+  font-size: 24px;
+  border: 1px solid #888;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.85);
+  color: #111;
+  cursor: pointer;
+  touch-action: none;
+}
+#beniDpad .beniDpadBtn:active { background: rgba(180,180,180,0.9); }
+body.beni-dark #beniDpad .beniDpadBtn {
+  background: rgba(34,34,34,0.85); color: #eee; border-color: #555;
+}
+
 /* Mobile: layout responsif, tombol besar mudah disentuh */
 @media (max-width: 760px) {
   body { font-size: 17px; }
@@ -71,4 +102,6 @@ body.beni-dark #beniHelp .box { background: #1c1c1c; color: #eee; }
   .menuBtn { padding: 8px 6px; display: inline-block; }
   #notifications { font-size: 16px; }
   #stores, #weapons, #armour, #specials { font-size: 16px; }
+  /* ruang ekstra di bawah supaya D-pad tidak menutup konten/tombol aksi */
+  body.beni-dpad-on div#wrapper { padding-bottom: 300px; }
 }
